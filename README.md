@@ -199,9 +199,10 @@ bash scripts/m9_pd.sh 45 30                                   # full PnR (45 ns,
 Physical-design runs take hours and need roughly 12 GB of RAM; run them one at a time. Results and caveats are in
 `reports/m8_review.md` and `reports/m9_review.md`.
 
-## Scope and limits
-- Integer RV64IMAC in M and U modes with physical addressing; no FPU, MMU/S-mode, PMP or debug module (see `docs/01_product_spec.md`).
-- No SRAM macros are used; all storage is flip-flop based, which dominates area.
-- Formal proofs cover a reduced configuration; the default configuration is verified by simulation.
-- UVM is not used (no UVM-capable simulator in the open-source flow); the self-checking environment is Verilator + C++ + Python.
-- PPA numbers are from open-source Sky130 HD runs at the typical corner and are not a tape-out signoff.
+## Scope, Limitations & Verification Notes
+
+- **ISA & Privilege Support:** Implements integer RV64IMAC in Machine (M) and User (U) modes with physical addressing. FPU, MMU, Supervisor mode (S-mode), PMP, and debug module are outside the current scope.
+- **Storage Architecture:** No SRAM macros are used. Register files, queues, and other storage structures are implemented entirely using flip-flops, which contribute significantly to the overall area.
+- **Formal Verification:** SymbiYosys proofs cover register-renaming and free-list invariants in a reduced configuration. The default configuration is validated through simulation and architectural testing.
+- **Verification Methodology:** Uses a self-checking verification environment built with Verilator, C++, and Python, including instruction-by-instruction lock-step co-simulation against Spike. UVM is not used.
+- **PPA Characterization:** Area and timing results are obtained from open-source ASIC implementation runs targeting Sky130 HD at the typical process corner. These are implementation results, not silicon measurements or tape-out signoff results.
