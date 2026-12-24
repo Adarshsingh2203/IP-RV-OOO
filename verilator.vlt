@@ -1,0 +1,34 @@
+`verilator_config
+// Every waiver names the reason. Do not add blanket waivers.
+
+// Constant-zero LSBs of branch/jump offsets and structurally unused upper product bits.
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_rvc_expand.sv" -match "*'jimm'*"
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_rvc_expand.sv" -match "*'bimm_ext'*"
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_muldiv.sv" -match "*'prod'*"
+// mepc[0] is architecturally zero (IALIGN=16); only the low address bits matter for the alignment check.
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_csr.sv" -match "*'trap_epc_i'*"
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_ref_core.sv" -match "*'a'[63:3]*"
+// Package constants that are not all referenced by every build.
+lint_off -rule UNUSEDPARAM -file "*/iprv_pkg.sv"
+lint_off -rule UNUSEDPARAM -file "*/iprv_types_pkg.sv"
+// OoO core: the ROB-head decode instance exposes ALU fields that are only consumed by the IQ path, and the
+// ROB entry carries fields (e.g. raw/insn of slot 1) that the commit path does not need.
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_ooo_core.sv" -match "*'h_aop'*"
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_ooo_core.sv" -match "*'h_aw'*"
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_ooo_core.sv" -match "*'h_uimm'*"
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_ooo_core.sv" -match "*'h_wr'*"
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_ooo_core.sv" -match "*'h0'*"
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_ooo_core.sv" -match "*'h1'*"
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_ooo_core.sv" -match "*'a'[63:3]*"
+// Predictor: hash functions deliberately use only a slice of pc/history; in the lookup copies of tagged entries
+// the useful bit (bit 0) is read only at training, so it is unused in the prediction path.
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_bpu.sv" -match "*'pc'*"
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_bpu.sv" -match "*'h'*"
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_bpu.sv" -match "*'e1'*"
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_bpu.sv" -match "*'e2'*"
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_bpu.sv" -match "*'u1'*"
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_bpu.sv" -match "*'u2'*"
+// LSU wait-table hash uses only pc[8:1]; d_ser[1] is not needed (the slot-1 barrier looks at slot 0 only).
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_lsu.sv" -match "*'al_pc_i'*"
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_lsu.sv" -match "*'replay_pc_i'*"
+lint_off -rule UNUSEDSIGNAL -file "*/iprv_ooo_core.sv" -match "*'d_ser'*"

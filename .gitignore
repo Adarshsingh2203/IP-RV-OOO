@@ -1,0 +1,11 @@
+/results/
+/formal/mutants/
+/formal/results/
+/logs/
+/third_party/riscv-tests/
+*.log
+trace.log
+*.vcd
+*.fst
+obj_*/
+__pycache__/

@@ -1,0 +1,102 @@
+##### m9_base
+== 1_synth
+== 2_1_floorplan
+  "floorplan__timing__setup__tns": 0
+  "floorplan__timing__setup__ws": 0.064432
+  "floorplan__timing__hold__ws": 0.147558
+  "floorplan__power__total": 0.0454652
+  "floorplan__design__instance__area": 2.83166e+06
+  "floorplan__design__instance__utilization": 0.401247
+== 2_2_floorplan_macro
+== 2_3_floorplan_tapcell
+== 2_4_floorplan_pdn
+== 3_1_place_gp_skip_io
+== 3_2_place_iop
+== 3_3_place_gp
+  "globalplace__timing__setup__tns": -2972.47
+  "globalplace__timing__setup__ws": -11.2289
+  "globalplace__timing__hold__ws": 0.151818
+  "globalplace__power__total": 0.0628164
+  "globalplace__design__instance__area": 3.02976e+06
+  "globalplace__design__instance__utilization": 0.429318
+== 3_4_place_resized
+  "placeopt__timing__setup__tns": -2791.61
+  "placeopt__timing__setup__ws": -10.5497
+  "placeopt__timing__hold__ws": 0.151818
+  "placeopt__power__total": 0.0628478
+  "placeopt__design__instance__area": 3.03104e+06
+  "placeopt__design__instance__utilization": 0.429499
+== 3_5_place_dp
+  "detailedplace__timing__setup__tns": -1789.28
+  "detailedplace__timing__setup__ws": -7.13492
+  "detailedplace__timing__hold__ws": 0.155747
+  "detailedplace__power__total": 0.0626851
+  "detailedplace__design__instance__area": 3.03104e+06
+  "detailedplace__design__instance__utilization": 0.429499
+== 4_1_cts
+  "cts__timing__setup__tns": 0
+  "cts__timing__setup__ws": 0.0294094
+  "cts__timing__hold__ws": 0.125824
+  "cts__clock__skew__setup": 0.604781
+  "cts__power__total": 0.0851735
+  "cts__design__instance__area": 3.18723e+06
+  "cts__design__instance__utilization": 0.451631
+== 5_1_grt
+  "globalroute__timing__setup__tns": -2.29529
+  "globalroute__timing__setup__ws": -0.0986518
+  "globalroute__timing__hold__ws": 0.101396
+  "globalroute__clock__skew__setup": 0.669994
+  "globalroute__power__total": 0.0885246
+  "globalroute__design__instance__area": 3.21307e+06
+  "globalroute__design__instance__utilization": 0.455293
+##### m9_o23
+== 1_synth
+== 2_1_floorplan
+  "floorplan__timing__setup__tns": 0
+  "floorplan__timing__setup__ws": 26.654
+  "floorplan__timing__hold__ws": 0.1503
+  "floorplan__power__total": 0.0420675
+  "floorplan__design__instance__area": 2.84188e+06
+  "floorplan__design__instance__utilization": 0.401109
+== 2_2_floorplan_macro
+== 2_3_floorplan_tapcell
+== 2_4_floorplan_pdn
+== 3_1_place_gp_skip_io
+== 3_2_place_iop
+== 3_3_place_gp
+  "globalplace__timing__setup__tns": 0
+  "globalplace__timing__setup__ws": 37.3771
+  "globalplace__timing__hold__ws": 0.154268
+  "globalplace__power__total": 0.0557257
+  "globalplace__design__instance__area": 3.02752e+06
+  "globalplace__design__instance__utilization": 0.427309
+== 3_4_place_resized
+  "placeopt__timing__setup__tns": 0
+  "placeopt__timing__setup__ws": 37.3771
+  "placeopt__timing__hold__ws": 0.154268
+  "placeopt__power__total": 0.0557522
+  "placeopt__design__instance__area": 3.02853e+06
+  "placeopt__design__instance__utilization": 0.427453
+== 3_5_place_dp
+  "detailedplace__timing__setup__tns": 0
+  "detailedplace__timing__setup__ws": 37.7896
+  "detailedplace__timing__hold__ws": 0.160679
+  "detailedplace__power__total": 0.0556668
+  "detailedplace__design__instance__area": 3.02853e+06
+  "detailedplace__design__instance__utilization": 0.427453
+== 4_1_cts
+  "cts__timing__setup__tns": 0
+  "cts__timing__setup__ws": 40.2112
+  "cts__timing__hold__ws": 0.170493
+  "cts__clock__skew__setup": 0.593519
+  "cts__power__total": 0.0780069
+  "cts__design__instance__area": 3.1839e+06
+  "cts__design__instance__utilization": 0.449382
+== 5_1_grt
+  "globalroute__timing__setup__tns": 0
+  "globalroute__timing__setup__ws": 39.3639
+  "globalroute__timing__hold__ws": 0.171652
+  "globalroute__clock__skew__setup": 0.672883
+  "globalroute__power__total": 0.0810533
+  "globalroute__design__instance__area": 3.2048e+06
+  "globalroute__design__instance__utilization": 0.452332
